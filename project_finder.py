@@ -92,7 +92,7 @@ CONNECT_TIMEOUT = 0.6     # seconds; is anything listening on the port?
 HTTP_TIMEOUT = 2.5        # seconds; for the /api/status and / reads
 WORKERS = 64              # parallel probes (a /24 scans in seconds)
 CACHE_SECONDS = 20        # /api/scan reuses a scan younger than this
-UPDATE_CACHE_SECONDS = 600  # /api/update re-checks GitHub at most this often
+UPDATE_CACHE_SECONDS = 60   # /api/update re-checks GitHub at most this often
 
 TYPE_ORDER = {"LS Lite Micro": 0, "LiveSectional Lite": 1,
               "LiveSectional (original)": 2, "LED Ticker": 3,
