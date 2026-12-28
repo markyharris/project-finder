@@ -800,7 +800,11 @@ function renderUpdate(d) {
   }
   var txt = 'Project Finder version ' + esc(d.current) + '. ';
   if (d.error) {
-    updateEl.textContent = txt + 'Update check failed: ' + d.error;
+    updateEl.innerHTML = txt + 'Update check failed: ' +
+      esc(d.error) + ' ' +
+      '<button id="updchk" style="padding:.3rem .8rem">Check ' +
+      'for updates</button>';
+    wireCheck();
     return;
   }
   if (d.available) {
@@ -811,8 +815,26 @@ function renderUpdate(d) {
     document.getElementById('upd').addEventListener('click',
       doUpdateNow);
   } else {
-    updateEl.textContent = txt + 'Up to date.';
+    updateEl.innerHTML = txt + 'Up to date. ' +
+      '<button id="updchk" style="padding:.3rem .8rem">Check ' +
+      'for updates</button>';
+    wireCheck();
   }
+}
+function wireCheck() {
+  var b = document.getElementById('updchk');
+  if (!b) { return; }
+  b.addEventListener('click', function () {
+    b.disabled = true;
+    b.textContent = 'Checking...';
+    fetch('/api/update?force=1')
+      .then(function (r) { return r.json(); })
+      .then(renderUpdate)
+      .catch(function () {
+        updateEl.textContent = 'Update check failed - refresh ' +
+          'the page to try again.';
+      });
+  });
 }
 function doUpdateNow() {
   var btn2 = document.getElementById('upd');
