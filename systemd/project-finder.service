@@ -1,0 +1,15 @@
+[Unit]
+Description=Project Finder - house network project scanner page
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/project-finder
+ExecStart=/usr/bin/python3 /home/pi/project-finder/project_finder.py --host 0.0.0.0 --no-browser
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
